@@ -110,17 +110,23 @@ iPad (5th–11th gen), iPad mini (4th–7th gen), iPad Air 2 / Air 3rd–5th gen
 
 ## Sample
 
+These iOS 15.4 Simulator screenshots show how DeviceDetector identifies each model.
+
 ### iPhone
 
-|<img width="577" alt="test3" src="https://user-images.githubusercontent.com/12643700/168486396-d028e8f3-1698-4c54-9dc8-fbbd93a15af3.png">|<img width="620" alt="test4" src="https://user-images.githubusercontent.com/12643700/168486399-5b476abb-41b0-49fb-9b67-2d7bfc7b8405.png">|<img width="359" alt="test1" src="https://user-images.githubusercontent.com/12643700/168486335-7c5aa1b1-f74d-4905-8a41-0cb8cd84ce8b.png">|<img width="375" alt="test2" src="https://user-images.githubusercontent.com/12643700/168486341-21b1214c-63bb-4749-bcf4-c81108c3b3fa.png">|
-|---|---|---|---|
+`isiPhone` returns `true` and `isiPad` returns `false`.
+
+| iPhone 13 mini | iPhone SE (3rd generation) |
+| :---: | :---: |
+| <img width="255" alt="iPhone 13 mini — Notch detected" src="https://user-images.githubusercontent.com/12643700/168486335-7c5aa1b1-f74d-4905-8a41-0cb8cd84ce8b.png"> | <img width="255" alt="iPhone SE (3rd generation) — No notch detected" src="https://user-images.githubusercontent.com/12643700/168486341-21b1214c-63bb-4749-bcf4-c81108c3b3fa.png"> |
 
 ### iPad
 
-|<img width="480" alt="iPad-Jobs" src="Screenshots/iPad-Jobs.png">|<img width="480" alt="iPad-JobDetail" src="Screenshots/iPad-JobDetail.png">|<img width="480" alt="iPad-Saved" src="Screenshots/iPad-Saved.png">|
-|---|---|---|
-|<img width="480" alt="iPad-Community" src="Screenshots/iPad-Community.png">|<img width="480" alt="iPad-Profile" src="Screenshots/iPad-Profile.png">||
-|---|---|---|
+`isiPhone` returns `false` and `isiPad` returns `true`.
+
+| iPad Air (5th generation) | iPad Pro 12.9-inch (5th generation) |
+| :---: | :---: |
+| <img width="335" alt="iPad Air (5th generation) — iPad Pro check returns false" src="https://user-images.githubusercontent.com/12643700/168486396-d028e8f3-1698-4c54-9dc8-fbbd93a15af3.png"> | <img width="335" alt="iPad Pro 12.9-inch (5th generation) — iPad Pro check returns true" src="https://user-images.githubusercontent.com/12643700/168486399-5b476abb-41b0-49fb-9b67-2d7bfc7b8405.png"> |
 
 ## License
 
