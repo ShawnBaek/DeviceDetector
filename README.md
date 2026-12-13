@@ -1,18 +1,36 @@
-![Swift](https://img.shields.io/badge/Swift-5.6+-orange) ![Platform](https://img.shields.io/badge/Platform-iOS%2013+-blue) ![SPM](https://img.shields.io/badge/SPM-compatible-brightgreen) ![License](https://img.shields.io/badge/License-MIT-lightgrey)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme-design/cover-dark.png">
+  <img src="docs/readme-design/cover.png" width="936" alt="DeviceDetector">
+</picture>
 
-# DeviceDetector
+**Find out which iPhone or iPad is running your app.**
 
-Swift library for detecting Apple device models — iPhone, iPad, and device group classification.
+Get the model name or check a whole device family in one call. It works on a device and in Simulator.
 
-Detects the current device model using hardware identifiers from the [Apple Wiki](https://theapplewiki.com/wiki/). Supports all models that can run iOS 13+, including iPhone 17, iPhone Air, and latest iPad generations.
+<p><a href="#installation">Install</a> · <a href="#usage">Usage</a> · <a href="#supported-devices">Supported devices</a> · <a href="#sample">Sample</a></p>
 
-## Features
+## Check the current device
 
-- Detect current device model (iPhone, iPad, iPod) by name and type
-- Classify devices into groups: screen size, product line, Safe Area (notch / Dynamic Island)
-- Works on both physical devices and simulators
-- 125+ device mappings maintained via `Device.plist`
-- 38 unit tests
+Add the package and run this on an iPhone, an iPad or a simulator.
+
+```swift
+import DeviceDetector
+
+let detector = DeviceDetector.current
+print(detector.deviceName)
+print(detector.isiPhone)
+print(detector.isiPad)
+```
+
+Here’s what you should see on an iPhone 15 Pro.
+
+```text
+iPhone 15 Pro
+true
+false
+```
+
+The model name comes from a hardware identifier. For a family of devices, use a [device group](#device-groups). The mappings use identifiers from [The Apple Wiki](https://theapplewiki.com/wiki/).
 
 ## Requirements
 
@@ -27,7 +45,7 @@ Add to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/ShawnBaek/DeviceDetector.git", from: "1.0.0")
+    .package(url: "https://github.com/ShawnBaek/DeviceDetector.git", from: "1.0.4")
 ]
 ```
 
@@ -41,15 +59,7 @@ https://github.com/ShawnBaek/DeviceDetector.git
 
 ### Basic Detection
 
-```swift
-import DeviceDetector
-
-let detector = DeviceDetector.current
-detector.deviceName   // "iPhone 15 Pro"
-detector.isiPhone     // true
-detector.isiPad       // false
-detector.hasSafeArea  // true
-```
+The [first example](#check-the-current-device) prints the name and family. Use `DeviceDetector.current.hasSafeArea` to check the safe area classification.
 
 ### Device Groups
 
@@ -81,6 +91,14 @@ DeviceDetector.current.device.isSubset(of: .iPhoneSafeAreaSet) // Notch & Dynami
 let detector = DeviceDetector(id: "iPhone17,1")
 detector?.deviceName  // "iPhone 16 Pro"
 ```
+
+## Features
+
+- Detect current device model (iPhone, iPad, iPod) by name and type
+- Classify devices into groups: screen size, product line, Safe Area (notch / Dynamic Island)
+- Works on both physical devices and simulators
+- 125+ device mappings maintained via `Device.plist`
+- 38 unit tests
 
 ## Supported Devices
 
