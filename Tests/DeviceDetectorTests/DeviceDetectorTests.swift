@@ -3,6 +3,7 @@ import XCTest
 
 final class DeviceDetectorTests: XCTestCase {
     private var devicesDict: NSDictionary!
+    private let simulatorIds = ["x86_64", "i386", "arm64"]
     
     override func setUp() async throws {
         let resourcePath = Bundle.module.path(forResource: "Device", ofType: "plist")
@@ -12,16 +13,24 @@ final class DeviceDetectorTests: XCTestCase {
     }
     
     func test_all_devices_from_plist() throws {
-        devicesDict.allKeys.compactMap { $0 as? String }.forEach {
+        var ids = devicesDict.allKeys.compactMap { $0 as? String }
+        #if !canImport(UIKit)
+        // macOS has no simulated model to resolve; test_simulator covers these ids.
+        ids.removeAll { simulatorIds.contains($0) }
+        #endif
+        ids.forEach {
             XCTAssertNotEqual(DeviceDetector(id: $0)?.device, .unrecognized)
         }
     }
     
     func test_simulator() throws {
-        let simulator = ["x86_64", "i386", "arm64"]
-        simulator.forEach {
+        simulatorIds.forEach {
             let device = DeviceDetector(id: $0)?.device
+            #if canImport(UIKit)
             XCTAssertNotEqual(device, .unrecognized, "Simulator should be detected device")
+            #else
+            XCTAssertEqual(device, .unrecognized, "macOS has no simulated device to detect")
+            #endif
         }
     }
     
