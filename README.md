@@ -130,7 +130,7 @@ These iOS 15.4 Simulator screenshots show how DeviceDetector identifies each mod
 
 ## License
 
-MIT License.
+[MIT License](LICENSE).
 
 ## Author
 
