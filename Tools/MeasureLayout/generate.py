@@ -20,6 +20,8 @@ for path in sorted(pathlib.Path(sys.argv[1]).glob("*.json")):
         data |= {"noSuggestions": 0, "default": 0, "decimalPad": 0}
     elif min(data["noSuggestions"], data["default"], data["decimalPad"]) < 150:
         sys.exit(f"{path.name}: the software keyboard did not appear")
+    elif (data["width"], data["height"]) != (data["screenWidth"], data["screenHeight"]):
+        sys.exit(f"{path.name}: the window does not fill the screen")
     row = tuple(data[key] for key in keys)
     if rows.setdefault(cases[name], row) != row:
         sys.exit(f"{name}: two different measurements, {rows[cases[name]]} and {row}")

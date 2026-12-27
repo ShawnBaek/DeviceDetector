@@ -768,12 +768,20 @@ final class DeviceDetectorTests: XCTestCase {
 
     func test_supported_models_are_measured() throws {
         XCTAssertEqual(DeviceModel.allCases.count, DeviceModel.supported.count + DeviceModel.older.count)
+        XCTAssertEqual(DeviceModel.supported.count, 43)
+        XCTAssertEqual(Set(DeviceLayout.measured.keys), Set(DeviceModel.supported))
         for model in DeviceModel.supported {
             let detector = DeviceDetector(model)
             XCTAssertTrue(detector.isMeasured, model.rawValue)
             XCTAssertNotEqual(detector.device, .unrecognized, model.rawValue)
             XCTAssertGreaterThan(detector.screenSize.height, 0, model.rawValue)
-            XCTAssertGreaterThan(detector.safeArea.top, 0, model.rawValue)
+            // The status bar of iPhone Duo is at the side.
+            if model == .iPhoneDuo {
+                XCTAssertEqual(detector.safeArea.top, 0)
+            }
+            else {
+                XCTAssertGreaterThan(detector.safeArea.top, 0, model.rawValue)
+            }
             #if !os(watchOS)
             guard !detector.isAppleWatch else {
                 XCTAssertEqual(detector.keyboardHeight(), 0, model.rawValue)
@@ -785,6 +793,27 @@ final class DeviceDetectorTests: XCTestCase {
             XCTAssertGreaterThan(detector.keyboardHeight(.numberPad), 0, model.rawValue)
             #endif
         }
+    }
+
+    func test_a_watch_never_gets_the_heights_of_an_iPhone() throws {
+        for model in DeviceModel.allCases where DeviceDetector(model).isAppleWatch {
+            let detector = DeviceDetector(model)
+            XCTAssertLessThan(detector.screenSize.width, 300, model.rawValue)
+            XCTAssertGreaterThan(detector.safeArea.top, 0, model.rawValue)
+            XCTAssertLessThan(detector.safeArea.top, 60, model.rawValue)
+            #if !os(watchOS)
+            for keyboard in Keyboard.allCases {
+                XCTAssertEqual(detector.keyboardHeight(keyboard), 0, model.rawValue)
+            }
+            #endif
+        }
+    }
+
+    func test_a_tie_always_has_the_same_answer() throws {
+        // Halfway between iPhone 18 Pro and iPhone 18 Pro Max.
+        let size = CGSize(width: 421, height: 915)
+        let layouts = (0..<20).map { _ in DeviceLayout.closest(to: size, isAppleWatch: false) }
+        XCTAssertTrue(layouts.allSatisfy { $0 == layouts[0] })
     }
 
     func test_unmeasured_model_uses_the_closest_screen() throws {

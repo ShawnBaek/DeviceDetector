@@ -1,6 +1,6 @@
 #!/bin/bash
 # Measures every iPhone and iPad, or every Apple Watch, that a runtime supports. It creates all the temporary Simulators,
-# boots a few at a time and deletes them at the end, also when it fails.
+# boots a few at a time and deletes each one after its measurement, also when it fails.
 #
 # usage: measure.sh <results folder> <runtime identifier> [device type pattern] [Simulators at a time]
 # A model that already has a result is skipped, so run it again for the models that failed.
@@ -23,8 +23,8 @@ if [ "$1" = --one ]; then
   else
     echo "$name FAILED"
   fi
-  pkill -P "$watchdog" 2>/dev/null; kill "$watchdog" 2>/dev/null
-  xcrun simctl shutdown "$id" 2>/dev/null
+  pkill -P "$watchdog" 2>/dev/null; kill "$watchdog" 2>/dev/null; wait "$watchdog" 2>/dev/null
+  xcrun simctl shutdown "$id" 2>/dev/null; xcrun simctl delete "$id" 2>/dev/null
   exit 0
 fi
 
@@ -33,7 +33,7 @@ runtime="$2"; pattern="${3:-.}"; count="${4:-4}"
 work="$(mktemp -d)"; app="$work/Measure.app"; mkdir "$app"; touch "$work/simulators"
 cleanup() {
   while read -r id _; do
-    xcrun simctl shutdown "$id" 2>/dev/null </dev/null; xcrun simctl delete "$id" </dev/null
+    xcrun simctl shutdown "$id" 2>/dev/null </dev/null; xcrun simctl delete "$id" 2>/dev/null </dev/null
   done < "$work/simulators"
   rm -rf "$work"
 }

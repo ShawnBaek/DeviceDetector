@@ -10,7 +10,7 @@ import CoreGraphics
 /// The model that runs the app, with the heights of its keyboard and safe area.
 ///
 /// The heights were measured in advance, so they are known before a window or a keyboard is on the
-/// screen. They are in points, for portrait.
+/// screen. They are in points, for portrait. For iPhone Duo they are the heights of the folded device.
 ///
 /// ```swift
 /// let detector = DeviceDetector.current
@@ -35,21 +35,22 @@ public final class DeviceDetector: Sendable {
     public let isAppleWatch: Bool
     /// Whether the model is an iPhone with a notch or a Dynamic Island.
     public let hasSafeArea: Bool
-    /// The size of the screen in portrait, in points. It is zero for a model that this version does
-    /// not know, when there is no screen to read it from.
+    /// The size of the screen in portrait, in points. It is zero if it was not measured and there is
+    /// no screen of that model to read it from.
     public let screenSize: CGSize
     /// The safe area of the screen, without any bars. On Apple Watch the top holds the time.
     public let safeArea: SafeArea
     /// Whether the heights were measured on this model.
     ///
-    /// If `false`, they are the heights of the measured model with the closest screen size.
+    /// If `false`, they are the heights of the measured model with the closest screen size. An Apple
+    /// Watch gets the safe area of the closest watch.
     public let isMeasured: Bool
 
     private let layout: DeviceLayout
 
     /// The heights of any model, for example in a preview or a test.
     public convenience init(_ model: DeviceModel) {
-        self.init(model: model, name: model.rawValue)
+        self.init(model: model, name: model.rawValue, isCurrent: false)
     }
 
     @available(*, deprecated, message: "Use DeviceDetector(_:) with a DeviceModel, such as DeviceDetector(.iPhone18Pro)")
@@ -59,10 +60,13 @@ public final class DeviceDetector: Sendable {
 
     convenience init(identifier: String) {
         let name = DeviceIdentifier.name(of: identifier) ?? ""
-        self.init(model: DeviceModel(rawValue: name), name: name)
+        self.init(
+            model: DeviceModel(rawValue: name), name: name,
+            isCurrent: identifier == DeviceIdentifier.current
+        )
     }
 
-    private init(model: DeviceModel?, name: String) {
+    private init(model: DeviceModel?, name: String, isCurrent: Bool) {
         self.model = model
         deviceName = name
         device = model?.device ?? .unrecognized
@@ -78,8 +82,11 @@ public final class DeviceDetector: Sendable {
         }
         else {
             let size = model?.olderModel.map { CGSize(width: $0.width, height: $0.height) }
-                ?? DeviceLayout.currentScreenSize
-            layout = size.map(DeviceLayout.closest) ?? .zero
+                // The screen of this device says nothing about another known model.
+                ?? (model == nil || isCurrent ? DeviceLayout.currentScreenSize : nil)
+            layout = size.map { [isAppleWatch] in
+                DeviceLayout.closest(to: $0, isAppleWatch: isAppleWatch || DeviceLayout.isRunningOnWatch)
+            } ?? .zero
             screenSize = size ?? .zero
             isMeasured = false
         }

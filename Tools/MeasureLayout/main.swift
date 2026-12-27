@@ -20,6 +20,18 @@ final class ProbeViewController: UIViewController {
         lastHeight = max(0, view.bounds.maxY - local.minY)
     }
 
+    /// Waits until the height is as expected and has not changed for 3 seconds, for up to 30 seconds.
+    /// A fixed delay is not enough on a busy Mac, where a keyboard can appear late or in two steps.
+    @MainActor private func settle(_ isExpected: (CGFloat) -> Bool) async {
+        var previous = lastHeight
+        var unchanged = 0
+        for _ in 0..<120 where unchanged < 12 {
+            try? await Task.sleep(nanoseconds: 250_000_000)
+            unchanged = isExpected(lastHeight) && lastHeight == previous ? unchanged + 1 : 0
+            previous = lastHeight
+        }
+    }
+
     @MainActor private func measure() async {
         try? await Task.sleep(nanoseconds: 2_000_000_000)
         let window = view.window!
@@ -27,26 +39,26 @@ final class ProbeViewController: UIViewController {
         result["bottom"] = window.safeAreaInsets.bottom
         result["width"] = window.bounds.width
         result["height"] = window.bounds.height
+        result["screenWidth"] = window.screen.bounds.width
+        result["screenHeight"] = window.screen.bounds.height
         result["system"] = UIDevice.current.systemVersion
         result["identifier"] = ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] ?? ""
-        for kind in ["default", "noSuggestions", "decimalPad", "inputView291"] {
+        for kind in ["default", "noSuggestions", "decimalPad"] {
             let field = UITextField(frame: CGRect(x: 20, y: 100, width: 200, height: 40))
             switch kind {
             case "noSuggestions":
                 field.autocorrectionType = .no
                 field.spellCheckingType = .no
             case "decimalPad": field.keyboardType = .decimalPad
-            case "inputView291":
-                field.inputView = UIView(frame: CGRect(x: 0, y: 0, width: 375, height: 291))
             default: break
             }
             view.addSubview(field)
             lastHeight = 0
             field.becomeFirstResponder()
-            try? await Task.sleep(nanoseconds: 4_000_000_000)
+            await settle { $0 > 0 }
             result[kind] = lastHeight
             field.resignFirstResponder()
-            try? await Task.sleep(nanoseconds: 1_500_000_000)
+            await settle { $0 == 0 }
             field.removeFromSuperview()
         }
         let url = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
