@@ -6,6 +6,9 @@
 //
 
 import Foundation
+#if canImport(Android)
+import Android
+#endif
 
 enum DeviceParser {
     private enum Identifier {
@@ -30,7 +33,7 @@ enum DeviceParser {
         }
     }
 
-    static func deviceName(id: String? = nil, dict: NSDictionary) -> String? {
+    static func deviceName(id: String? = nil, dict: [String: String]) -> String? {
         var identifier = ""
         if let id = id {
             identifier = id
@@ -44,12 +47,12 @@ enum DeviceParser {
                 return identifier + String(UnicodeScalar(UInt8(value)))
             }
         }
-        guard var deviceName = dict.value(forKey: identifier) as? String else {
+        guard var deviceName = dict[identifier] else {
             return nil
         }
         #if canImport(UIKit)
         if deviceName == Identifier.simulator, let simulatorDeviceIdentifier = ProcessInfo().environment["SIMULATOR_MODEL_IDENTIFIER"] {
-            if let simulatorDeviceName = dict.value(forKey: simulatorDeviceIdentifier) as? String {
+            if let simulatorDeviceName = dict[simulatorDeviceIdentifier] {
                 deviceName = simulatorDeviceName
             }
             else {
@@ -246,11 +249,12 @@ enum DeviceParser {
     }
 }
 
-#if canImport(UIKit)
+// UIKit exists on watchOS, but UIDevice does not.
+#if canImport(UIKit) && !os(watchOS)
 import UIKit
 
 extension UIDevice {
-    func deviceName(id: String? = nil, dict: NSDictionary) -> String? {
+    func deviceName(id: String? = nil, dict: [String: String]) -> String? {
         DeviceParser.deviceName(id: id, dict: dict)
     }
     func device(name: String?) -> DeviceOptionSet {

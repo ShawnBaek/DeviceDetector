@@ -39,6 +39,21 @@ final class DeviceDetectorTests: XCTestCase {
         let device = DeviceDetector(id: iPod7th)?.device
         XCTAssertEqual(device, .iPod)
     }
+
+    func test_iPod_isNotiPhoneOriPad() throws {
+        let detector = try XCTUnwrap(DeviceDetector(id: "iPod9,1"))
+        XCTAssertFalse(detector.isiPhone)
+        XCTAssertFalse(detector.isiPad)
+        XCTAssertFalse(detector.hasSafeArea)
+    }
+
+    func test_everyFamilyHasItsOwnBits() throws {
+        XCTAssertNotEqual(DeviceOptionSet.iPod.rawValue, 0)
+        XCTAssertTrue(DeviceOptionSet.iPod.isDisjoint(with: .iPhoneSet))
+        XCTAssertTrue(DeviceOptionSet.iPod.isDisjoint(with: .iPadSet))
+        XCTAssertTrue(DeviceOptionSet.iPhoneSet.isDisjoint(with: .iPadSet))
+        XCTAssertTrue(DeviceOptionSet.unrecognized.isDisjoint(with: [.iPod, .iPhoneSet, .iPadSet]))
+    }
     
     func test_iPhoneSE() throws {
         let iPhoneSE1 = "iPhone8,4"

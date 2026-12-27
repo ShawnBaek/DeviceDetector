@@ -10,7 +10,13 @@ import Foundation
 //https://www.theiphonewiki.com/wiki/Models
 
 public struct DeviceOptionSet: OptionSet {
-    public let rawValue: Int
+    // The options need 64 bits. Int has only 32 on some Apple Watch models and on Wasm.
+    #if arch(arm) || arch(arm64_32) || arch(i386) || arch(wasm32)
+    public typealias RawValue = Int64
+    #else
+    public typealias RawValue = Int
+    #endif
+    public let rawValue: RawValue
     public static let unrecognized   = DeviceOptionSet(rawValue: 1 << 0)
     
     //MARK: iPhone
@@ -96,9 +102,9 @@ public struct DeviceOptionSet: OptionSet {
     public static let iPadSet: DeviceOptionSet = [.iPad5, .iPad6, .iPad7, .iPad8, .iPad9, .iPad10, .iPad11, .iPadAir, .iPadMini, .iPadProSet]
     
     //MARK: iPod
-    public static let iPod = DeviceOptionSet(rawValue: 1<<80)
+    public static let iPod = DeviceOptionSet(rawValue: 1 << 49)
     
-    public init(rawValue: Int) {
+    public init(rawValue: RawValue) {
         self.rawValue = rawValue
     }
     

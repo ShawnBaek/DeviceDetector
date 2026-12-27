@@ -6,7 +6,7 @@
 //  Copyright © 2022 BaekSungwook. All rights reserved.
 //
 import Foundation
-#if canImport(UIKit)
+#if canImport(UIKit) && !os(watchOS)
 import UIKit
 #endif
 
@@ -17,16 +17,17 @@ public final class DeviceDetector {
     public let isiPad: Bool
     public let isiPhone: Bool
     public let hasSafeArea: Bool
-    private let deviceDict: NSDictionary
+    private let deviceDict: [String: String]
     private init(identifier: String? = nil) {
-        if let appleDevices = Bundle.module.path(forResource: "Device", ofType: "plist"),
-           let dict = NSDictionary(contentsOfFile: appleDevices) {
+        if let appleDevices = Bundle.module.url(forResource: "Device", withExtension: "plist"),
+           let data = try? Data(contentsOf: appleDevices),
+           let dict = try? PropertyListDecoder().decode([String: String].self, from: data) {
             deviceDict = dict
         }
         else {
             deviceDict = [:]
         }
-        #if canImport(UIKit)
+        #if canImport(UIKit) && !os(watchOS)
         deviceName = UIDevice.current.deviceName(id: identifier, dict: deviceDict) ?? ""
         device = UIDevice.current.device(name: deviceName)
         #else

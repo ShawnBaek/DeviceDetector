@@ -35,7 +35,9 @@ The model name comes from a hardware identifier. For a family of devices, use a 
 ## Requirements
 
 - Swift 5.6+
-- iOS 13+
+- iOS 13+ or macOS 10.15+
+
+In a macOS app, `DeviceDetector.current.device` is `.unrecognized`. Look up a model with a [custom identifier](#custom-identifier) instead.
 
 ## Installation
 
@@ -45,7 +47,7 @@ Add to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/ShawnBaek/DeviceDetector.git", from: "1.0.4")
+    .package(url: "https://github.com/ShawnBaek/DeviceDetector.git", from: "1.1.0")
 ]
 ```
 
@@ -98,7 +100,7 @@ detector?.deviceName  // "iPhone 16 Pro"
 - Classify devices into groups: screen size, product line, Safe Area (notch / Dynamic Island)
 - Works on both physical devices and simulators
 - 125+ device mappings maintained via `Device.plist`
-- 38 unit tests
+- 40 unit tests
 
 ## Supported Devices
 
