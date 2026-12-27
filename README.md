@@ -60,7 +60,7 @@ The heights are those of the folded iPhone Duo. Unfolded, its keyboard is lower.
 | iPhone Duo | Screen | Keyboard | With suggestions | Number pad | Safe area top / bottom |
 |---|---|---|---|---|---|
 | Folded | 466 x 678 | 265 | 304 | 269 | 0 / 34 |
-| Unfolded | 951 x 669 | 227 | 264 | 220 | 0 / 34 |
+| Unfolded, in landscape | 951 x 669 | 227 | 264 | 220 | 0 / 34 |
 
 ### Keyboards on the screen
 
@@ -68,7 +68,7 @@ To keep a view above a keyboard that is already on the screen, use Apple's `keyb
 
 ## When to use it
 
-The size of the screen is not enough to know these heights. iPhone 17e and iPhone 18 Pro have the same keyboard height, 301, but the safe area at the top is 47 on one and 62 on the other.
+There is no simple rule for these heights. iPhone 17e and iPhone 18 Pro have the same keyboard height, 301, but the safe area at the top is 47 on one and 62 on the other.
 
 Use DeviceDetector for:
 
@@ -97,7 +97,7 @@ The model name comes from a hardware identifier. For a family of devices, use a 
 ## Requirements
 
 - Swift 5.6+
-- iOS 13+ or watchOS 7+
+- iOS 13+, watchOS 7+ or macOS 10.15+. On a Mac, ask for a model: `current` finds no iPhone, iPad or Apple Watch there.
 
 ## Installation
 
@@ -132,9 +132,10 @@ Uses `OptionSet` for flexible device group checks:
 | `iPhoneSet` | All iPhone models |
 | `iPadSet` | All iPad models |
 | `iPhoneSESet` | iPhone SE 1st, 2nd, 3rd generation |
-| `iPhonePlusSet` | iPhone 6/7/8 Plus |
+| `iPhonePlusSet` | iPhone 6S/7/8 Plus |
 | `iPhoneSafeAreaSet` | All notch and Dynamic Island devices |
 | `iPadProSet` | All iPad Pro models (9.7", 10.5", 11", 12.9", 13") |
+| `appleWatchSet` | All Apple Watch models |
 | `iPhone4inchSet` | 4-inch screen devices |
 | `iPhone4_7inchSet` | 4.7-inch screen devices |
 
@@ -149,7 +150,7 @@ DeviceDetector.current.device.isSubset(of: .iPhoneSafeAreaSet) // Notch & Dynami
 
 ## Features
 
-- Detect current device model (iPhone, iPad, iPod) by name and type
+- Detect current device model (iPhone, iPad, Apple Watch, iPod touch) by name and type
 - Classify devices into groups: screen size, product line, Safe Area (notch / Dynamic Island)
 - Works on both physical devices and simulators
 - Heights of the keyboard and the safe area, measured in advance
@@ -179,12 +180,12 @@ To measure a new model:
 2. Measure it on a temporary Simulator, then write the table again.
 
 ```bash
-# The last part selects the device types to measure, by the end of their identifier.
+# Replace the last part with the end of the new model's identifier in `xcrun simctl list devicetypes`.
 Tools/MeasureLayout/measure.sh Tools/MeasureLayout/results com.apple.CoreSimulator.SimRuntime.iOS-27-2 'iPhone-18-Pro$'
 Tools/MeasureLayout/generate.py Tools/MeasureLayout/results
 ```
 
-`generate.py` replaces the whole table, from the results of every model in that folder. `measure.sh` creates its own Simulators and deletes them at the end. `generate.py` stops if a software keyboard did not appear or if two measurements of a model differ.
+`generate.py` replaces the whole table, from the results of every model in that folder. `measure.sh` skips a model that already has a result there, so delete its file to measure it again. It creates its own Simulators and deletes them at the end. `generate.py` stops if a software keyboard did not appear or if two measurements of a model differ.
 
 ## Sample
 
