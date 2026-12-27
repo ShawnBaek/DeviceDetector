@@ -252,5 +252,147 @@
 	<string>iPad Pro (13-inch)</string>
 	<key>iPad16,6</key>
 	<string>iPad Pro (13-inch)</string>
+	<key>iPhone18,5</key>
+	<string>iPhone 17e</string>
+	<key>iPhone19,2</key>
+	<string>iPhone 18 Pro</string>
+	<key>iPhone19,3</key>
+	<string>iPhone 18 Pro Max</string>
+	<key>iPhone19,7</key>
+	<string>iPhone 18 Pro Max</string>
+	<key>iPhone19,4</key>
+	<string>iPhone Duo</string>
+	<key>iPad16,8</key>
+	<string>iPad Air 11-inch (M4)</string>
+	<key>iPad16,9</key>
+	<string>iPad Air 11-inch (M4)</string>
+	<key>iPad16,10</key>
+	<string>iPad Air 13-inch (M4)</string>
+	<key>iPad16,11</key>
+	<string>iPad Air 13-inch (M4)</string>
+	<key>iPad17,1</key>
+	<string>iPad Pro 11-inch (M5)</string>
+	<key>iPad17,2</key>
+	<string>iPad Pro 11-inch (M5)</string>
+	<key>iPad17,3</key>
+	<string>iPad Pro 13-inch (M5)</string>
+	<key>iPad17,4</key>
+	<string>iPad Pro 13-inch (M5)</string>
+	<key>iPad19,1</key>
+	<string>iPad mini (A20 Pro)</string>
+	<key>iPad19,2</key>
+	<string>iPad mini (A20 Pro)</string>
+	<key>Watch3,1</key>
+	<string>Apple Watch Series 3 (38mm)</string>
+	<key>Watch3,3</key>
+	<string>Apple Watch Series 3 (38mm)</string>
+	<key>Watch3,2</key>
+	<string>Apple Watch Series 3 (42mm)</string>
+	<key>Watch3,4</key>
+	<string>Apple Watch Series 3 (42mm)</string>
+	<key>Watch4,1</key>
+	<string>Apple Watch Series 4 (40mm)</string>
+	<key>Watch4,3</key>
+	<string>Apple Watch Series 4 (40mm)</string>
+	<key>Watch4,2</key>
+	<string>Apple Watch Series 4 (44mm)</string>
+	<key>Watch4,4</key>
+	<string>Apple Watch Series 4 (44mm)</string>
+	<key>Watch5,1</key>
+	<string>Apple Watch Series 5 (40mm)</string>
+	<key>Watch5,3</key>
+	<string>Apple Watch Series 5 (40mm)</string>
+	<key>Watch5,10</key>
+	<string>Apple Watch SE (44mm)</string>
+	<key>Watch5,12</key>
+	<string>Apple Watch SE (44mm)</string>
+	<key>Watch5,2</key>
+	<string>Apple Watch Series 5 (44mm)</string>
+	<key>Watch5,4</key>
+	<string>Apple Watch Series 5 (44mm)</string>
+	<key>Watch5,9</key>
+	<string>Apple Watch SE (40mm)</string>
+	<key>Watch5,11</key>
+	<string>Apple Watch SE (40mm)</string>
+	<key>Watch6,1</key>
+	<string>Apple Watch Series 6 (40mm)</string>
+	<key>Watch6,3</key>
+	<string>Apple Watch Series 6 (40mm)</string>
+	<key>Watch6,10</key>
+	<string>Apple Watch SE (40mm) (2nd generation)</string>
+	<key>Watch6,12</key>
+	<string>Apple Watch SE (40mm) (2nd generation)</string>
+	<key>Watch6,11</key>
+	<string>Apple Watch SE (44mm) (2nd generation)</string>
+	<key>Watch6,13</key>
+	<string>Apple Watch SE (44mm) (2nd generation)</string>
+	<key>Watch6,14</key>
+	<string>Apple Watch Series 8 (41mm)</string>
+	<key>Watch6,16</key>
+	<string>Apple Watch Series 8 (41mm)</string>
+	<key>Watch6,15</key>
+	<string>Apple Watch Series 8 (45mm)</string>
+	<key>Watch6,17</key>
+	<string>Apple Watch Series 8 (45mm)</string>
+	<key>Watch6,18</key>
+	<string>Apple Watch Ultra (49mm)</string>
+	<key>Watch6,2</key>
+	<string>Apple Watch Series 6 (44mm)</string>
+	<key>Watch6,4</key>
+	<string>Apple Watch Series 6 (44mm)</string>
+	<key>Watch6,6</key>
+	<string>Apple Watch Series 7 (41mm)</string>
+	<key>Watch6,8</key>
+	<string>Apple Watch Series 7 (41mm)</string>
+	<key>Watch6,7</key>
+	<string>Apple Watch Series 7 (45mm)</string>
+	<key>Watch6,9</key>
+	<string>Apple Watch Series 7 (45mm)</string>
+	<key>Watch7,1</key>
+	<string>Apple Watch Series 9 (41mm)</string>
+	<key>Watch7,3</key>
+	<string>Apple Watch Series 9 (41mm)</string>
+	<key>Watch7,12</key>
+	<string>Apple Watch Ultra 3 (49mm)</string>
+	<key>Watch7,13</key>
+	<string>Apple Watch SE 3 (40mm)</string>
+	<key>Watch7,15</key>
+	<string>Apple Watch SE 3 (40mm)</string>
+	<key>Watch7,14</key>
+	<string>Apple Watch SE 3 (44mm)</string>
+	<key>Watch7,16</key>
+	<string>Apple Watch SE 3 (44mm)</string>
+	<key>Watch7,17</key>
+	<string>Apple Watch Series 11 (42mm)</string>
+	<key>Watch7,19</key>
+	<string>Apple Watch Series 11 (42mm)</string>
+	<key>Watch7,18</key>
+	<string>Apple Watch Series 11 (46mm)</string>
+	<key>Watch7,20</key>
+	<string>Apple Watch Series 11 (46mm)</string>
+	<key>Watch7,2</key>
+	<string>Apple Watch Series 9 (45mm)</string>
+	<key>Watch7,4</key>
+	<string>Apple Watch Series 9 (45mm)</string>
+	<key>Watch7,5</key>
+	<string>Apple Watch Ultra 2 (49mm)</string>
+	<key>Watch7,8</key>
+	<string>Apple Watch Series 10 (42mm)</string>
+	<key>Watch7,10</key>
+	<string>Apple Watch Series 10 (42mm)</string>
+	<key>Watch7,9</key>
+	<string>Apple Watch Series 10 (46mm)</string>
+	<key>Watch7,11</key>
+	<string>Apple Watch Series 10 (46mm)</string>
+	<key>Watch8,1</key>
+	<string>Apple Watch Ultra 4 (49mm)</string>
+	<key>Watch8,2</key>
+	<string>Apple Watch Series 12 (42mm)</string>
+	<key>Watch8,4</key>
+	<string>Apple Watch Series 12 (42mm)</string>
+	<key>Watch8,3</key>
+	<string>Apple Watch Series 12 (46mm)</string>
+	<key>Watch8,5</key>
+	<string>Apple Watch Series 12 (46mm)</string>
 </dict>
 </plist>
