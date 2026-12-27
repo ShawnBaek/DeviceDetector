@@ -15,5 +15,7 @@ jobs:
     - uses: actions/checkout@v7
     - name: Test on iOS Simulator
       run: xcodebuild test -scheme DeviceDetector -destination 'platform=iOS Simulator,name=iPhone 17'
+    - name: Build the example
+      run: xcodebuild build -project Examples/CustomKeyboard/CustomKeyboard.xcodeproj -scheme CustomKeyboard -destination 'generic/platform=iOS Simulator'
     - name: Test on macOS
       run: swift test

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Makes the pictures of the custom keyboard in the README, on a temporary Simulator that it deletes.
+# Makes the pictures in the README from Examples/CustomKeyboard, on a temporary Simulator that it deletes.
 # Needs Xcode with the iOS 27.2 Simulator, and Python with Pillow.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -8,8 +8,13 @@ app="$work/Shot.app"
 mkdir "$app"
 sed -e 's/dev.local.measure/dev.local.shot/; s/>Measure</>Shot</g' Tools/MeasureLayout/Info.plist > "$app/Info.plist"
 cp Sources/DeviceDetector/Resources/Device.plist "$app/"
-xcrun -sdk iphonesimulator swiftc -swift-version 5 -parse-as-library -target "$(uname -m)-apple-ios15.0-simulator" \
-  Sources/DeviceDetector/*.swift Tools/Screenshots/App.swift -o "$app/Shot"
+compile() { xcrun -sdk iphonesimulator swiftc -swift-version 5 -parse-as-library -target "$(uname -m)-apple-ios15.0-simulator" "$@"; }
+echo 'import Foundation
+extension Bundle { static var module: Bundle { .main } }' > "$work/Bundle.swift"
+compile -module-name DeviceDetector -emit-library -static -emit-module -emit-module-path "$work/DeviceDetector.swiftmodule" \
+  Sources/DeviceDetector/*.swift "$work/Bundle.swift" -o "$work/libDeviceDetector.a"
+compile -I "$work" -L "$work" -lDeviceDetector Examples/CustomKeyboard/CustomKeyboard/{AmountPad,ExpenseViewController}.swift \
+  Tools/Screenshots/Capture.swift -o "$app/Shot"
 codesign -s - -f "$app"
 swiftc Tools/Screenshots/frame.swift -o "$work/frame"
 

@@ -85,7 +85,9 @@ textField.inputView = nil          // The system keyboard
 textField.reloadInputViews()       // Switches while the field is active
 ```
 
-These are screenshots from the iOS 27.2 Simulator. On both, the height that iOS reported for the keyboard was the height from DeviceDetector, 301. The complete screen is in [`App.swift`](Tools/Screenshots/App.swift).
+These are screenshots from the iOS 27.2 Simulator. On both, the height that iOS reported for the keyboard was the height from DeviceDetector, 301.
+
+**Try it:** open [`Examples/CustomKeyboard/CustomKeyboard.xcodeproj`](Examples/CustomKeyboard) in Xcode and run it on an iPhone Simulator. Tap the button at the end of the text field to switch the keyboard. The keyboard is in [`AmountPad.swift`](Examples/CustomKeyboard/CustomKeyboard/AmountPad.swift) and the screen in [`ExpenseViewController.swift`](Examples/CustomKeyboard/CustomKeyboard/ExpenseViewController.swift). If no keyboard appears, turn off **I/O > Keyboard > Connect Hardware Keyboard** in Simulator.
 
 ## When to use it
 

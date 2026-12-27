@@ -1,0 +1,113 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+		DD0000000000000000000018 /* DeviceDetector in Frameworks */ = {isa = PBXBuildFile; productRef = DD0000000000000000000017 /* DeviceDetector */; };
+		DD0000000000000000000005 /* CustomKeyboard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CustomKeyboard.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DD0000000000000000000004 /* CustomKeyboard */ = {isa = PBXFileSystemSynchronizedRootGroup; path = CustomKeyboard; sourceTree = "<group>"; };
+		DD0000000000000000000008 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (DD0000000000000000000018 /* DeviceDetector in Frameworks */, ); runOnlyForDeploymentPostprocessing = 0; };
+		DD0000000000000000000007 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		DD0000000000000000000009 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		DD0000000000000000000002 = {isa = PBXGroup; children = (DD0000000000000000000004 /* CustomKeyboard */, DD0000000000000000000003 /* Products */, ); sourceTree = "<group>"; };
+		DD0000000000000000000003 /* Products */ = {isa = PBXGroup; children = (DD0000000000000000000005 /* CustomKeyboard.app */, ); name = Products; sourceTree = "<group>"; };
+		DD0000000000000000000006 /* CustomKeyboard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DD0000000000000000000011;
+			buildPhases = (DD0000000000000000000007 /* Sources */, DD0000000000000000000008 /* Frameworks */, DD0000000000000000000009 /* Resources */, );
+			buildRules = ();
+			dependencies = ();
+			fileSystemSynchronizedGroups = (DD0000000000000000000004 /* CustomKeyboard */, );
+			name = CustomKeyboard;
+			packageProductDependencies = (DD0000000000000000000017 /* DeviceDetector */, );
+			productName = CustomKeyboard;
+			productReference = DD0000000000000000000005 /* CustomKeyboard.app */;
+			productType = "com.apple.product-type.application";
+		};
+		DD0000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2600; };
+			buildConfigurationList = DD0000000000000000000010;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base, );
+			mainGroup = DD0000000000000000000002;
+			packageReferences = (DD0000000000000000000016 /* DeviceDetector */, );
+			preferredProjectObjectVersion = 77;
+			productRefGroup = DD0000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (DD0000000000000000000006 /* CustomKeyboard */, );
+		};
+		DD0000000000000000000012 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = iphoneos;
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		DD0000000000000000000013 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		DD0000000000000000000014 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Custom Keyboard";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.CustomKeyboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		DD0000000000000000000015 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Custom Keyboard";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.CustomKeyboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		DD0000000000000000000010 = {isa = XCConfigurationList; buildConfigurations = (DD0000000000000000000012 /* Debug */, DD0000000000000000000013 /* Release */, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		DD0000000000000000000011 = {isa = XCConfigurationList; buildConfigurations = (DD0000000000000000000014 /* Debug */, DD0000000000000000000015 /* Release */, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		DD0000000000000000000016 /* DeviceDetector */ = {isa = XCLocalSwiftPackageReference; relativePath = ../..; };
+		DD0000000000000000000017 /* DeviceDetector */ = {isa = XCSwiftPackageProductDependency; productName = DeviceDetector; };
+	};
+	rootObject = DD0000000000000000000001 /* Project object */;
+}
