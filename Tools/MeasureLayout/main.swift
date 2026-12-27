@@ -57,6 +57,8 @@ final class ProbeViewController: UIViewController {
             field.becomeFirstResponder()
             await settle { $0 > 0 }
             result[kind] = lastHeight
+            // The heights are for this keyboard: a Simulator otherwise takes the languages of the Mac.
+            result["language"] = field.textInputMode?.primaryLanguage ?? ""
             field.resignFirstResponder()
             await settle { $0 == 0 }
             field.removeFromSuperview()

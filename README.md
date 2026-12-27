@@ -7,7 +7,7 @@
 
 The default keyboard and the top and bottom safe areas of iPhone and iPad differ from model to model, and iOS only reports them once they are on the screen. DeviceDetector finds the model and gives you heights that were measured in advance. It works on a device and in Simulator.
 
-<p><a href="#installation">Install</a> · <a href="#when-to-use-it">When to use it</a> · <a href="#usage">Usage</a> · <a href="#measured-heights">Measured heights</a> · <a href="#supported-devices">Supported devices</a> · <a href="#sample">Sample</a></p>
+<p><a href="#installation">Install</a> · <a href="#example-your-own-keyboard">Example</a> · <a href="#when-to-use-it">When to use it</a> · <a href="#usage">Usage</a> · <a href="#measured-heights">Measured heights</a> · <a href="#supported-devices">Supported devices</a></p>
 
 ## Get the heights
 
@@ -22,12 +22,6 @@ detector.keyboardHeight(.numberPad)        // 302
 
 detector.safeArea.top                      // 62
 detector.safeArea.bottom                   // 34
-```
-
-For example, a picker that takes the keyboard's place can be as tall as the keyboard from the start.
-
-```swift
-textField.inputView = MyPickerView(height: DeviceDetector.current.keyboardHeight())
 ```
 
 Ask for any other model in a preview or a test. `DeviceModel` is an enum, so Xcode completes the name and checks it.
@@ -65,6 +59,33 @@ The heights are those of the folded iPhone Duo. Unfolded, its keyboard is lower.
 ### Keyboards on the screen
 
 To keep a view above a keyboard that is already on the screen, use Apple's `keyboardLayoutGuide`. A third-party keyboard can have another height.
+
+## Example: your own keyboard
+
+An amount pad that is as high as the system keyboard. When you switch between them, the text field stays in its place.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme-design/custom-keyboard-dark.png">
+  <img src="docs/readme-design/custom-keyboard.png" width="936" alt="An expense screen on iPhone 18 Pro, with the system keyboard and with an amount pad. Both are 301 points high and the text field is in the same place.">
+</picture>
+
+```swift
+final class AmountPad: UIView {
+    init() {
+        let detector = DeviceDetector.current
+        super.init(frame: CGRect(x: 0, y: 0, width: detector.screenSize.width, height: detector.keyboardHeight()))
+        // Add the keys, and keep the bottom `detector.safeArea.bottom` points free.
+    }
+
+    required init?(coder: NSCoder) { fatalError() }
+}
+
+textField.inputView = AmountPad()  // Your keyboard
+textField.inputView = nil          // The system keyboard
+textField.reloadInputViews()       // Switches while the field is active
+```
+
+These are screenshots from the iOS 27.2 Simulator. On both, the height that iOS reported for the keyboard was the height from DeviceDetector, 301. The complete screen is in [`App.swift`](Tools/Screenshots/App.swift).
 
 ## When to use it
 
@@ -185,27 +206,7 @@ Tools/MeasureLayout/measure.sh Tools/MeasureLayout/results com.apple.CoreSimulat
 Tools/MeasureLayout/generate.py Tools/MeasureLayout/results
 ```
 
-`generate.py` replaces the whole table, from the results of every model in that folder. `measure.sh` skips a model that already has a result there, so delete its file to measure it again. It creates its own Simulators and deletes them at the end. `generate.py` stops if a software keyboard did not appear or if two measurements of a model differ.
-
-## Sample
-
-These iOS 15.4 Simulator screenshots show how DeviceDetector identifies each model.
-
-### iPhone
-
-`isiPhone` returns `true` and `isiPad` returns `false`.
-
-| iPhone 13 mini | iPhone SE (3rd generation) |
-| :---: | :---: |
-| <img width="255" alt="iPhone 13 mini — Notch detected" src="https://user-images.githubusercontent.com/12643700/168486335-7c5aa1b1-f74d-4905-8a41-0cb8cd84ce8b.png"> | <img width="255" alt="iPhone SE (3rd generation) — No notch detected" src="https://user-images.githubusercontent.com/12643700/168486341-21b1214c-63bb-4749-bcf4-c81108c3b3fa.png"> |
-
-### iPad
-
-`isiPhone` returns `false` and `isiPad` returns `true`.
-
-| iPad Air (5th generation) | iPad Pro 12.9-inch (5th generation) |
-| :---: | :---: |
-| <img width="335" alt="iPad Air (5th generation) — iPad Pro check returns false" src="https://user-images.githubusercontent.com/12643700/168486396-d028e8f3-1698-4c54-9dc8-fbbd93a15af3.png"> | <img width="335" alt="iPad Pro 12.9-inch (5th generation) — iPad Pro check returns true" src="https://user-images.githubusercontent.com/12643700/168486399-5b476abb-41b0-49fb-9b67-2d7bfc7b8405.png"> |
+`generate.py` replaces the whole table, from the results of every model in that folder. `measure.sh` skips a model that already has a result there, so delete its file to measure it again. It uses the US English keyboard, on its own Simulators, and deletes them at the end. `generate.py` stops if a software keyboard did not appear or if two measurements of a model differ.
 
 ## License
 

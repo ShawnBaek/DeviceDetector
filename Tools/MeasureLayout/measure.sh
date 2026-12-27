@@ -15,6 +15,10 @@ if [ "$1" = --one ]; then
   watchdog=$!
   xcrun simctl bootstatus "$id" -b >/dev/null 2>&1
   xcrun simctl spawn "$id" defaults write com.apple.Preferences AutomaticMinimizationEnabled -bool NO
+  # A new Simulator takes the languages and keyboards of the Mac. Always measure the US English keyboard.
+  xcrun simctl spawn "$id" defaults write -g AppleLanguages -array en-US
+  xcrun simctl spawn "$id" defaults write -g AppleLocale en_US
+  xcrun simctl spawn "$id" defaults write -g AppleKeyboards -array 'en_US@sw=QWERTY;hw=Automatic'
   xcrun simctl install "$id" "$app" && xcrun simctl launch "$id" dev.local.measure >/dev/null
   file="$(xcrun simctl get_app_container "$id" dev.local.measure data)/Documents/measure.json"
   for _ in $(seq 90); do [ -s "$file" ] && break; sleep 2; done
