@@ -10,8 +10,8 @@ import Foundation
 //https://www.theiphonewiki.com/wiki/Models
 
 public struct DeviceOptionSet: OptionSet, Sendable {
-    #if arch(arm64_32) || arch(arm)
-    /// `Int` has only 32 bits on older Apple Watch models.
+    #if arch(arm64_32) || arch(arm) || arch(i386) || arch(wasm32)
+    /// `Int` has only 32 bits on older Apple Watch models, 32-bit Android and Wasm.
     public typealias RawValue = Int64
     #else
     public typealias RawValue = Int

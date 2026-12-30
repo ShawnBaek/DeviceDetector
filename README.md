@@ -120,7 +120,7 @@ The model name comes from a hardware identifier. For a family of devices, use a 
 ## Requirements
 
 - Swift 5.6+
-- iOS 13+, watchOS 7+ or macOS 10.15+. On a Mac, ask for a model: `current` finds no iPhone, iPad or Apple Watch there.
+- iOS 13+, watchOS 7+ or macOS 10.15+. The package also builds for tvOS, visionOS, Linux, Android and Wasm. Outside iOS and watchOS, ask for a model: `current` finds no iPhone, iPad or Apple Watch there.
 
 ## Installation
 
@@ -130,7 +130,7 @@ Add to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/ShawnBaek/DeviceDetector.git", from: "1.2.0")
+    .package(url: "https://github.com/ShawnBaek/DeviceDetector.git", from: "1.2.1")
 ]
 ```
 

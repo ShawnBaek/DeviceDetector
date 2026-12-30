@@ -832,7 +832,7 @@ final class DeviceDetectorTests: XCTestCase {
         XCTAssertNil(detector.model)
         XCTAssertEqual(detector.device, .unrecognized)
         XCTAssertFalse(detector.isMeasured)
-        #if canImport(UIKit)
+        #if canImport(UIKit) && !os(visionOS)
         XCTAssertGreaterThan(detector.keyboardHeight(), 0)
         #endif
     }

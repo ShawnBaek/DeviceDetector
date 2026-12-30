@@ -1,4 +1,8 @@
+#if canImport(CoreGraphics)
 import CoreGraphics
+#else
+import Foundation
+#endif
 
 extension DeviceModel {
     typealias Older = (name: String, device: DeviceOptionSet, width: CGFloat, height: CGFloat)
