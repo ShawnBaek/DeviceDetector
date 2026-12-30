@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(Android)
+import Android
+#endif
 
 /// Finds the model name of a hardware identifier such as `iPhone19,2`.
 enum DeviceIdentifier {
@@ -6,7 +9,8 @@ enum DeviceIdentifier {
 
     private static let names: [String: String] = {
         guard let url = Bundle.module.url(forResource: "Device", withExtension: "plist"),
-              let names = NSDictionary(contentsOf: url) as? [String: String]
+              let data = try? Data(contentsOf: url),
+              let names = try? PropertyListDecoder().decode([String: String].self, from: data)
         else {
             return [:]
         }

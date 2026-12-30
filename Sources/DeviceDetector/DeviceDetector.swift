@@ -5,7 +5,11 @@
 //  Created by BaekSungwook on 5/14/22.
 //  Copyright © 2022 BaekSungwook. All rights reserved.
 //
+#if canImport(CoreGraphics)
 import CoreGraphics
+#else
+import Foundation
+#endif
 
 /// The model that runs the app, with the heights of its keyboard and safe area.
 ///

@@ -1,4 +1,8 @@
+#if canImport(CoreGraphics)
 import CoreGraphics
+#else
+import Foundation
+#endif
 #if os(watchOS)
 import WatchKit
 #elseif canImport(UIKit)
@@ -40,11 +44,12 @@ struct DeviceLayout: Equatable, Sendable {
         #endif
     }
 
-    /// The portrait size of the screen that runs the app.
+    /// The portrait size of the screen that runs the app, or `nil` on a platform without one, such as
+    /// visionOS.
     static var currentScreenSize: CGSize? {
         #if os(watchOS)
         return WKInterfaceDevice.current().screenBounds.size
-        #elseif canImport(UIKit)
+        #elseif canImport(UIKit) && !os(visionOS)
         return UIScreen.main.fixedCoordinateSpace.bounds.size
         #else
         return nil

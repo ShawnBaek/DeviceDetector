@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
   build:
 
@@ -19,3 +22,18 @@ jobs:
       run: xcodebuild build -project Examples/CustomKeyboard/CustomKeyboard.xcodeproj -scheme CustomKeyboard -destination 'generic/platform=iOS Simulator'
     - name: Test on macOS
       run: swift test
+    - name: Build for watchOS
+      run: xcodebuild build -scheme DeviceDetector -destination 'generic/platform=watchOS'
+    - name: Build for visionOS
+      run: xcodebuild build -scheme DeviceDetector -destination 'generic/platform=visionOS'
+
+  linux-wasm-and-android:
+    uses: swiftlang/github-workflows/.github/workflows/swift_package_test.yml@0.0.19
+    with:
+      linux_swift_versions: '["6.2", "6.4"]'
+      linux_os_versions: '["noble"]'
+      enable_windows_checks: false
+      enable_wasm_sdk_build: true
+      wasm_sdk_versions: '["6.4"]'
+      enable_android_sdk_build: true
+      android_sdk_versions: '["6.4"]'
